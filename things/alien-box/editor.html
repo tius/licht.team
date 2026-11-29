@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Editor guide — licht.team</title>
+	
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body { margin: 0; }
+
+		.layout {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.main-area {
+			flex: 1;
+			min-width: 0;
+		}
+
+		/* --- nav --- */
+
+		.top-nav {
+			padding: 0.5rem 1rem;
+			font-family: sans-serif;
+			font-size: 0.9rem;
+			color: #333;
+			background: rgba(128,128,128,0.12);
+			border-bottom: 1px solid rgba(128,128,128,0.2);
+		}
+
+		.top-nav a {
+			display: inline-block;
+			margin-right: 0.25rem;
+			padding: 0.2rem 0.5rem;
+			color: inherit;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.top-nav a:hover,
+		.top-nav a.active,
+		.top-nav .nav-group.active > .nav-link {
+			background: rgba(128,128,128,0.2);
+		}
+
+		.nav-group {
+			display: inline-block;
+			position: relative;
+			vertical-align: top;
+		}
+
+		.nav-group ul {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			list-style: none;
+			margin: 0;
+			padding: 0.25rem 0;
+			background: white;
+			border: 1px solid rgba(128,128,128,0.25);
+			border-radius: 3px;
+			white-space: nowrap;
+			z-index: 100;
+		}
+
+		.nav-group:hover ul { display: block; }
+
+		.nav-group ul li a { display: block; }
+
+		/* --- sidebar --- */
+
+		.side-nav {
+			width: 16rem;
+			padding: 1rem 0.75rem 0 1rem;
+			font-family: sans-serif;
+			font-size: 0.92rem;
+		}
+
+		.side-nav h2 {
+			margin: 0 0 0.6rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+		}
+
+		.side-nav ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.side-nav li { margin: 0.2rem 0; }
+
+		.side-nav a {
+			display: block;
+			padding: 0.25rem 0.45rem;
+			color: #222;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.side-nav a:hover,
+		.side-nav a.active {
+			background: rgba(128,128,128,0.2);
+		}
+
+		/* --- tables --- */
+
+		table { width: 100%; }
+
+		/* --- image sizing --- */
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		@media (max-width: 900px) {
+			.layout {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.side-nav {
+				width: auto;
+				padding: 0.75rem 1rem;
+				border-bottom: 1px solid rgba(128,128,128,0.18);
+			}
+		}
+	</style>
+	<style>
+.doc-content {font-family:Arial,sans-serif;line-height:1.6;color:#222}
+.doc-content h1,.doc-content h2,.doc-content h3 {line-height:1.25;scroll-margin-top:1rem}
+.doc-content h2 {margin-top:2rem}
+.doc-content a {color:#176184;overflow-wrap:anywhere}
+.doc-content pre {overflow:auto;padding:1rem;background:#f3f3f3}
+.doc-content code {font-size:.9em}
+.doc-content table {display:block;overflow:auto;border-collapse:collapse}
+.doc-content td,.doc-content th {padding:.5rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.doc-content img {max-width:100%;height:auto}
+@media(max-width:600px){.doc-content {padding:1rem!important}}
+</style>
+	<style>
+		.doc-content ul,
+		.doc-content ol {
+			padding-left: 1em !important;
+			margin: 0.35em 0 !important;
+		}
+
+		.doc-content li {
+			padding-left: 0 !important;
+			margin: 0.1em 0 !important;
+		}
+
+		.doc-content li::marker { font-size: 1em; }
+
+		.doc-content li > *:first-child { margin-left: 0.3em; }
+	</style>
+</head>
+<body style="">
+
+<nav class="top-nav">
+<a class="nav-link" href="../../index.html">home</a>
+<div class="nav-group active">
+  <a class="nav-link" href="../../things.html">things</a>
+  <ul>
+    <li><a href="../../things/strobepad.html">StrobePad</a></li>
+    <li><a href="../../things/wsmax.html">WsMax</a></li>
+  </ul>
+</div>
+<div class="nav-group">
+  <a class="nav-link" href="../../projects.html">projects</a>
+  <ul>
+    <li><a href="../../projects/plan-b.html">plan b</a></li>
+  </ul>
+</div>
+<a class="nav-link" href="../../about.html">about</a>
+</nav>
+
+<div class="layout">
+	<aside class="side-nav">
+  <h2><a href="../../things/alien-box.html">Alien Box</a></h2>
+  <ul>
+    <li><a class="active" href="../../things/alien-box/editor.html">Editor guide</a></li>
+    <li><a href="../../things/alien-box/music.html">Music</a></li>
+    <li><a href="../../things/alien-box/files.html">Files and device playback</a></li>
+    <li><a href="../../things/alien-box/device.html">Device operation</a></li>
+    <li><a href="../../things/alien-box/updates.html">Firmware updates</a></li>
+  </ul>
+</aside>
+
+	<main class="main-area">
+		<div class="doc-content" style="max-width:52rem;padding:2rem">
+			<h1 id="editor-guide">Editor guide</h1>
+<p>alienbox studio edits shows with light effects, antenna movements, fog, and
+optional MOD music. Browser preview works without a device. Device playback
+runs a saved show independently of the browser.</p>
+<h2 id="open-studio">Open studio</h2>
+<table>
+<thead>
+<tr>
+<th>location</th>
+<th>use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://licht.team/alienstudio/">public studio</a></td>
+<td>edit, preview, and download local files</td>
+</tr>
+<tr>
+<td>device HTTP page</td>
+<td>edit and preview, manage device files, run device shows</td>
+</tr>
+</tbody>
+</table>
+<p>Open the public studio for editing without a device. To use the device page,
+follow <a href="device.html#connect-to-alienbox">connect to alienbox</a>. No development
+tools are required for either option.</p>
+<p>The browser restores its last local draft when available. Otherwise, studio
+starts with an empty show. Browser storage belongs to that site and browser;
+it is not shared between the public website and the device page.</p>
+<h2 id="create-a-first-show">Create a first show</h2>
+<ol>
+<li>choose <strong>file &gt; new show</strong> or load the example show from the same menu</li>
+<li>expand show settings and set the filename, tempo, grid, and length</li>
+<li>add an animation track with <strong>+ Track</strong> and name it <code>base</code></li>
+<li>drag across empty cells to draw a solid block; double-click it to edit
+its color, then choose <strong>ok</strong></li>
+<li>expand light outputs, select <code>neon</code>, and enter <code>base</code> as its formula</li>
+<li>use browser Play to preview the show, then save a local JSON file</li>
+</ol>
+<p>A light track becomes visible when an element's formula references it.
+One track can feed several elements. <code>base + sparks</code> adds two tracks;
+<code>base * pulse</code> modulates one with another. Parentheses control grouping.
+Use <code>+</code> to add, <code>-</code> to subtract, and <code>*</code> to multiply colors. A value of one
+means full brightness; zero means black.</p>
+<p>The bundled <code>first_contact.json</code> example lasts four seconds and demonstrates
+all eight light effects. Loading it replaces the active document after any
+required unsaved-change confirmation; it can be undone.</p>
+<h2 id="set-timing-and-show-length">Set timing and show length</h2>
+<p>Tempo is in beats per minute. Grid selects quarter, eighth, sixteenth, or
+thirty-second notes; length counts cells. For example, 16 eighth-note cells
+at 120 BPM last four seconds. The cells label also shows duration.</p>
+<p>The UI numbers cells from one. Stored JSON starts at zero. Effects and motor
+movements progress continuously within cells; the grid controls editing.</p>
+<p>Drag the show-end handle on the ruler or edit length in show settings.
+Shortening keeps later blocks stored, visible, and dimmed. Crossing blocks
+stop at show end; later blocks remain inactive. Extending the show enables
+that content again. Fit frames the active show; scroll right to reach stored
+tails and extra space.</p>
+<p>Changing grid rescales block boundaries and show length. Studio reports
+integer rounding and rejects invalid results. One undo restores the change.</p>
+<h2 id="edit-tracks-and-blocks">Edit tracks and blocks</h2>
+<p>Edit names and descriptions in the track row. Technical names identify
+tracks in formulas; renaming keeps references consistent. Descriptions
+provide context without changing identity. Deleting a referenced track leaves
+a formula error until its references are corrected.</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inspect time</td>
+<td>click the ruler or an empty cell, or drag the playhead</td>
+</tr>
+<tr>
+<td>select a block</td>
+<td>click it; selection does not move the playhead</td>
+</tr>
+<tr>
+<td>create a block</td>
+<td>drag empty cells or double-click an empty cell</td>
+</tr>
+<tr>
+<td>move or resize</td>
+<td>drag the block or its selected edges</td>
+</tr>
+<tr>
+<td>precise timing</td>
+<td>edit start and length in the timeline header</td>
+</tr>
+<tr>
+<td>effect parameters</td>
+<td>double-click the block or choose Edit</td>
+</tr>
+<tr>
+<td>duplicate</td>
+<td>use the timeline action or Ctrl+D</td>
+</tr>
+<tr>
+<td>copy and paste</td>
+<td>Ctrl+C, select a matching track type, place the playhead, Ctrl+V</td>
+</tr>
+<tr>
+<td>delete</td>
+<td>select a block and press Delete</td>
+</tr>
+</tbody>
+</table>
+<p>On touch screens, select a block before dragging. Tap a free cell and its
+contextual + to create a block; use numeric timing fields for precision.
+All track types reject overlaps. Copy/paste requires matching track types.</p>
+<p>The block dialog previews temporary changes. <strong>ok</strong> commits one undo step;
+<strong>cancel</strong>, the close button, or Escape discards them. Replacing an effect
+resets its parameters. Block descriptions are single-line fields.</p>
+<p>Supported light effects are solid, fade, pulse, chaser, gradient, flicker,
+sparkle, and fire. Spatial parameters follow logical pixel order. Random
+effects store a seed, so seeking and replay reproduce the same result.
+Chaser width and softness are percentages of element length. Gradients use
+editable color stops; flicker and sparkle alternate or flash colors, and fire
+uses a moving color field.</p>
+<p>Light output strips sample logical pixels rather than averaging the element
+into one color. Selection highlights relationships without soloing. The
+output panel contains lights only; antenna and fog states appear in the
+schematic preview.</p>
+<h2 id="add-antenna-motion-and-fog">Add antenna motion and fog</h2>
+<p>The fixed <code>fog</code>, <code>antenna_left</code>, and <code>antenna_right</code> tracks remain visible even
+when empty. Fog blocks mean on for their duration and off outside them.</p>
+<p>A motor block approaches its target, then holds until the next movement.
+Edit the initial position in the first chronological block. Later blocks
+show their start derived from the previous target. Moving or deleting the
+first block preserves the initial position.</p>
+<p>Positions range from -100% to +100%, meaning one full output turn in either
+direction from zero. The endpoints share an orientation with zero but retain
+different counted positions. Show movement follows that authored travel.
+Choose one motion profile for the show: uniform, soft, impulsive,
+anticipatory, or springy. Timeline curves show the selected profile.</p>
+<p>Empty tracks and tracks entirely beyond show end issue no movement.
+An infeasible movement can often be corrected by increasing its duration,
+lowering tempo, or choosing another profile. Studio checks default device
+limits; the device independently checks its compiled limits.</p>
+<p>Before physical playback, align the antennas to their reference while
+unpowered. The schematic cannot verify alignment or loaded motion.
+Follow <a href="device.html">device operation</a> for reference alignment, physical
+selectors, and stop behavior.</p>
+<h2 id="music-and-files">Music and files</h2>
+<p>Use <a href="music.html">music</a> to assign a MOD, adjust gain and fades, or export an
+optimized copy. Use <a href="files.html">files and device playback</a> to save, transfer,
+and run the show.</p>
+<h2 id="preview-and-correct-errors">Preview and correct errors</h2>
+<p>Browser Play/Pause and Stop affect the browser only. Seeking while paused is
+silent until Play. Shorter music leaves silence through the rest of the show.
+Browser playback does not stream output values to the device.
+Use device playback to control the hardware.</p>
+<p>Invalid formulas stay in the draft. Marked fields show their cause; the
+statusbar error count links to the error. Invalid semantic values disable
+preview playback, but unfinished drafts can still be saved. Invalid JSON or
+incompatible document shapes are rejected without replacing the workspace.
+Device playback validates a saved show independently.</p>
+<p>A show accepted by the browser can exceed device storage or motion limits.
+If a device rejects it, use the reported cause to simplify the show or give
+movements more time.</p>
+<h2 id="workspace-and-keyboard">Workspace and keyboard</h2>
+<p>The timeline and light outputs scroll independently of the preview sidebar.
+Drag the divider, or focus it and use Left/Right, to resize the sidebar. The
+rightmost toolbar icon toggles it. Show settings start collapsed. On narrow
+screens, collapse the compact preview for more timeline space.</p>
+<p>Panel headings collapse preview, settings, and light outputs. Bottom grips
+resize preview and settings; focused grips also accept Up/Down. Toolbar zoom
+and Ctrl+wheel zoom the timeline; Fit frames the active show. Light outputs
+share horizontal position and zoom with tracks.</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>browser play/pause when the workspace or timeline has focus</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>download show JSON</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Shift+Z</td>
+<td>undo / redo outside text fields</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>duplicate selected block</td>
+</tr>
+<tr>
+<td>Ctrl+C / Ctrl+V</td>
+<td>copy / paste block</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>remove selected block</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>finish valid field editing</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>restore uncommitted input or cancel block dialog</td>
+</tr>
+<tr>
+<td>Ctrl+Enter</td>
+<td>apply multiline show description; Enter inserts a line</td>
+</tr>
+</tbody>
+</table>
+<p>Command replaces Ctrl for application keyboard shortcuts on macOS.
+Text fields keep their normal text-editing behavior. The <strong>?</strong> button provides
+a compact gesture and shortcut reminder.</p>
+
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

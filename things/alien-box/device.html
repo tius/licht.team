@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Device operation — licht.team</title>
+	
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body { margin: 0; }
+
+		.layout {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.main-area {
+			flex: 1;
+			min-width: 0;
+		}
+
+		/* --- nav --- */
+
+		.top-nav {
+			padding: 0.5rem 1rem;
+			font-family: sans-serif;
+			font-size: 0.9rem;
+			color: #333;
+			background: rgba(128,128,128,0.12);
+			border-bottom: 1px solid rgba(128,128,128,0.2);
+		}
+
+		.top-nav a {
+			display: inline-block;
+			margin-right: 0.25rem;
+			padding: 0.2rem 0.5rem;
+			color: inherit;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.top-nav a:hover,
+		.top-nav a.active,
+		.top-nav .nav-group.active > .nav-link {
+			background: rgba(128,128,128,0.2);
+		}
+
+		.nav-group {
+			display: inline-block;
+			position: relative;
+			vertical-align: top;
+		}
+
+		.nav-group ul {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			list-style: none;
+			margin: 0;
+			padding: 0.25rem 0;
+			background: white;
+			border: 1px solid rgba(128,128,128,0.25);
+			border-radius: 3px;
+			white-space: nowrap;
+			z-index: 100;
+		}
+
+		.nav-group:hover ul { display: block; }
+
+		.nav-group ul li a { display: block; }
+
+		/* --- sidebar --- */
+
+		.side-nav {
+			width: 16rem;
+			padding: 1rem 0.75rem 0 1rem;
+			font-family: sans-serif;
+			font-size: 0.92rem;
+		}
+
+		.side-nav h2 {
+			margin: 0 0 0.6rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+		}
+
+		.side-nav ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.side-nav li { margin: 0.2rem 0; }
+
+		.side-nav a {
+			display: block;
+			padding: 0.25rem 0.45rem;
+			color: #222;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.side-nav a:hover,
+		.side-nav a.active {
+			background: rgba(128,128,128,0.2);
+		}
+
+		/* --- tables --- */
+
+		table { width: 100%; }
+
+		/* --- image sizing --- */
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		@media (max-width: 900px) {
+			.layout {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.side-nav {
+				width: auto;
+				padding: 0.75rem 1rem;
+				border-bottom: 1px solid rgba(128,128,128,0.18);
+			}
+		}
+	</style>
+	<style>
+.doc-content {font-family:Arial,sans-serif;line-height:1.6;color:#222}
+.doc-content h1,.doc-content h2,.doc-content h3 {line-height:1.25;scroll-margin-top:1rem}
+.doc-content h2 {margin-top:2rem}
+.doc-content a {color:#176184;overflow-wrap:anywhere}
+.doc-content pre {overflow:auto;padding:1rem;background:#f3f3f3}
+.doc-content code {font-size:.9em}
+.doc-content table {display:block;overflow:auto;border-collapse:collapse}
+.doc-content td,.doc-content th {padding:.5rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.doc-content img {max-width:100%;height:auto}
+@media(max-width:600px){.doc-content {padding:1rem!important}}
+</style>
+	<style>
+		.doc-content ul,
+		.doc-content ol {
+			padding-left: 1em !important;
+			margin: 0.35em 0 !important;
+		}
+
+		.doc-content li {
+			padding-left: 0 !important;
+			margin: 0.1em 0 !important;
+		}
+
+		.doc-content li::marker { font-size: 1em; }
+
+		.doc-content li > *:first-child { margin-left: 0.3em; }
+	</style>
+</head>
+<body style="">
+
+<nav class="top-nav">
+<a class="nav-link" href="../../index.html">home</a>
+<div class="nav-group active">
+  <a class="nav-link" href="../../things.html">things</a>
+  <ul>
+    <li><a href="../../things/strobepad.html">StrobePad</a></li>
+    <li><a href="../../things/wsmax.html">WsMax</a></li>
+  </ul>
+</div>
+<div class="nav-group">
+  <a class="nav-link" href="../../projects.html">projects</a>
+  <ul>
+    <li><a href="../../projects/plan-b.html">plan b</a></li>
+  </ul>
+</div>
+<a class="nav-link" href="../../about.html">about</a>
+</nav>
+
+<div class="layout">
+	<aside class="side-nav">
+  <h2><a href="../../things/alien-box.html">Alien Box</a></h2>
+  <ul>
+    <li><a href="../../things/alien-box/editor.html">Editor guide</a></li>
+    <li><a href="../../things/alien-box/music.html">Music</a></li>
+    <li><a href="../../things/alien-box/files.html">Files and device playback</a></li>
+    <li><a class="active" href="../../things/alien-box/device.html">Device operation</a></li>
+    <li><a href="../../things/alien-box/updates.html">Firmware updates</a></li>
+  </ul>
+</aside>
+
+	<main class="main-area">
+		<div class="doc-content" style="max-width:52rem;padding:2rem">
+			<h1 id="device-operation">Device operation</h1>
+<h2 id="start-the-device">Start the device</h2>
+<p>Align both antennas to their rest orientation before power-on. The device
+uses that orientation as zero; it does not automatically find a reference.
+Keep the movement area clear. Select quiet for the first playback.</p>
+<p>A show can combine LEDs, antenna motion, fog, and optional music. Physical
+switches control which outputs are enabled. Browser preview does not move
+the device; use <a href="files.html#run-on-the-device">device playback</a>.</p>
+<h2 id="connect-to-alienbox">Connect to alienbox</h2>
+<p>Join the Wi-Fi network named <code>alienbox-&lt;device id&gt;</code> with the device's Wi-Fi
+password. Open <code>http://1.2.3.4</code> in a browser for the standard configuration;
+use the supplied device address if it has been customized.
+The device page works without internet access and requires no installation.</p>
+<p>Wi-Fi access also permits device file management and firmware updates.
+Keep the password with the device's operating information. The access point
+stays on while the device is powered. Closing the browser or losing Wi-Fi
+does not stop a running show.</p>
+<h2 id="front-panel-controls">Front-panel controls</h2>
+<table>
+<thead>
+<tr>
+<th>switch</th>
+<th>settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1, sound</td>
+<td>mute, quiet, loud</td>
+</tr>
+<tr>
+<td>S2, fog</td>
+<td>off, follow show, one test impulse</td>
+</tr>
+<tr>
+<td>S3, idle show</td>
+<td>off, loop <code>idle-min.json</code>, loop <code>idle-max.json</code></td>
+</tr>
+<tr>
+<td>S4, motors</td>
+<td>off/park, normal, test position with the same behavior as off</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sound-and-fog">Sound and fog</h3>
+<p>Muting leaves the show clock running. Entering fog test produces one bounded
+impulse; leaving test cancels it. Holding test does not repeat it. Power-on
+with the switch already at test does not trigger fog. Audio and light-output
+faults inhibit fog for the affected show.</p>
+<h3 id="idle-and-triggered-shows">Idle and triggered shows</h3>
+<p>Create and upload <code>idle-min.json</code> and <code>idle-max.json</code> for the two idle loops.
+Regular shows interrupt the selected idle loop; it resumes after completion,
+including motor return. The coin sensor starts a random regular show.
+Additional triggers during a regular show are ignored. Idle files and names
+starting with <code>-</code> are excluded from random selection. Recent shows are spaced
+out to reduce repeats.</p>
+<p>Manual stop suspends automatic playback until the idle selector changes.
+A missing or failed idle show also requires a selector change before retrying.</p>
+<h3 id="motors">Motors</h3>
+<p>Normal permits movement from the next show or idle cycle; it does not resume
+a partly elapsed movement. Off brakes both motors, parks at the nearest rest
+orientation, and releases the coils. If positioning is unavailable, the
+motors stay disabled instead of attempting a return.</p>
+<p>After normal show completion, motors hold, then return softly to rest and
+release. Manual show stop brakes and holds without automatic return. Turning
+the motor selector off requests parking even when automatic return is disabled.
+Sound, lights, and show-controlled fog continue when motors are intentionally
+switched off. A motor fault disables motion while other show outputs continue.</p>
+<h2 id="change-operating-settings">Change operating settings</h2>
+<p>The USB or Telnet command console accepts persistent settings. Changes take
+effect after restart. The following values are the defaults:</p>
+<pre><code class="language-text">set sound quiet 25
+set sound loud 75
+set fog test 1000
+set motor hold_time 10
+restart
+</code></pre>
+<p>Sound levels are percentages, limited to 0-100. The fog test duration is
+milliseconds, limited to 1-10000. Motor hold time is seconds; zero disables
+automatic return after normal completion. The selector's explicit park action
+still applies.</p>
+<p>To change Wi-Fi access, use <code>set hotspot psk &lt;password&gt;</code> and restart. Passwords
+must contain 8-63 characters. Reconnect using the new password.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>no device page: check Wi-Fi connection and the device address</li>
+<li>no sound: check S1, the assigned MOD, and the playback message</li>
+<li>no fog: check S2 and any audio or light-output error</li>
+<li>no movement: select normal before starting a new show and read motor errors</li>
+<li>no idle playback: check the two filenames, then change the idle selector</li>
+<li>cannot upload: stop device playback and wait for motor stopping to finish</li>
+<li>disconnected during playback: reconnect and use <strong>stop on device</strong></li>
+</ul>
+<p>Do not reset the mechanical reference by moving powered motors. Reestablish
+manual alignment before power-on. Back up shows and music before servicing
+or replacing the device.</p>
+
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Files and device playback — licht.team</title>
+	
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body { margin: 0; }
+
+		.layout {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.main-area {
+			flex: 1;
+			min-width: 0;
+		}
+
+		/* --- nav --- */
+
+		.top-nav {
+			padding: 0.5rem 1rem;
+			font-family: sans-serif;
+			font-size: 0.9rem;
+			color: #333;
+			background: rgba(128,128,128,0.12);
+			border-bottom: 1px solid rgba(128,128,128,0.2);
+		}
+
+		.top-nav a {
+			display: inline-block;
+			margin-right: 0.25rem;
+			padding: 0.2rem 0.5rem;
+			color: inherit;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.top-nav a:hover,
+		.top-nav a.active,
+		.top-nav .nav-group.active > .nav-link {
+			background: rgba(128,128,128,0.2);
+		}
+
+		.nav-group {
+			display: inline-block;
+			position: relative;
+			vertical-align: top;
+		}
+
+		.nav-group ul {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			list-style: none;
+			margin: 0;
+			padding: 0.25rem 0;
+			background: white;
+			border: 1px solid rgba(128,128,128,0.25);
+			border-radius: 3px;
+			white-space: nowrap;
+			z-index: 100;
+		}
+
+		.nav-group:hover ul { display: block; }
+
+		.nav-group ul li a { display: block; }
+
+		/* --- sidebar --- */
+
+		.side-nav {
+			width: 16rem;
+			padding: 1rem 0.75rem 0 1rem;
+			font-family: sans-serif;
+			font-size: 0.92rem;
+		}
+
+		.side-nav h2 {
+			margin: 0 0 0.6rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+		}
+
+		.side-nav ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.side-nav li { margin: 0.2rem 0; }
+
+		.side-nav a {
+			display: block;
+			padding: 0.25rem 0.45rem;
+			color: #222;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.side-nav a:hover,
+		.side-nav a.active {
+			background: rgba(128,128,128,0.2);
+		}
+
+		/* --- tables --- */
+
+		table { width: 100%; }
+
+		/* --- image sizing --- */
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		@media (max-width: 900px) {
+			.layout {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.side-nav {
+				width: auto;
+				padding: 0.75rem 1rem;
+				border-bottom: 1px solid rgba(128,128,128,0.18);
+			}
+		}
+	</style>
+	<style>
+.doc-content {font-family:Arial,sans-serif;line-height:1.6;color:#222}
+.doc-content h1,.doc-content h2,.doc-content h3 {line-height:1.25;scroll-margin-top:1rem}
+.doc-content h2 {margin-top:2rem}
+.doc-content a {color:#176184;overflow-wrap:anywhere}
+.doc-content pre {overflow:auto;padding:1rem;background:#f3f3f3}
+.doc-content code {font-size:.9em}
+.doc-content table {display:block;overflow:auto;border-collapse:collapse}
+.doc-content td,.doc-content th {padding:.5rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.doc-content img {max-width:100%;height:auto}
+@media(max-width:600px){.doc-content {padding:1rem!important}}
+</style>
+	<style>
+		.doc-content ul,
+		.doc-content ol {
+			padding-left: 1em !important;
+			margin: 0.35em 0 !important;
+		}
+
+		.doc-content li {
+			padding-left: 0 !important;
+			margin: 0.1em 0 !important;
+		}
+
+		.doc-content li::marker { font-size: 1em; }
+
+		.doc-content li > *:first-child { margin-left: 0.3em; }
+	</style>
+</head>
+<body style="">
+
+<nav class="top-nav">
+<a class="nav-link" href="../../index.html">home</a>
+<div class="nav-group active">
+  <a class="nav-link" href="../../things.html">things</a>
+  <ul>
+    <li><a href="../../things/strobepad.html">StrobePad</a></li>
+    <li><a href="../../things/wsmax.html">WsMax</a></li>
+  </ul>
+</div>
+<div class="nav-group">
+  <a class="nav-link" href="../../projects.html">projects</a>
+  <ul>
+    <li><a href="../../projects/plan-b.html">plan b</a></li>
+  </ul>
+</div>
+<a class="nav-link" href="../../about.html">about</a>
+</nav>
+
+<div class="layout">
+	<aside class="side-nav">
+  <h2><a href="../../things/alien-box.html">Alien Box</a></h2>
+  <ul>
+    <li><a href="../../things/alien-box/editor.html">Editor guide</a></li>
+    <li><a href="../../things/alien-box/music.html">Music</a></li>
+    <li><a class="active" href="../../things/alien-box/files.html">Files and device playback</a></li>
+    <li><a href="../../things/alien-box/device.html">Device operation</a></li>
+    <li><a href="../../things/alien-box/updates.html">Firmware updates</a></li>
+  </ul>
+</aside>
+
+	<main class="main-area">
+		<div class="doc-content" style="max-width:52rem;padding:2rem">
+			<h1 id="files-and-device-playback">Files and device playback</h1>
+<h2 id="save-and-restore">Save and restore</h2>
+<p><strong>file &gt; save local file</strong> and Ctrl+S download JSON. Keep the referenced MOD
+with your backup assets; it is not embedded. <strong>file &gt; open local file</strong> loads
+a show. New, Open, and Load example ask before discarding unsaved work where
+applicable, and document replacement participates in undo.</p>
+<p>The titlebar star marks changes since opening or saving the document.
+Automatic browser draft storage does not clear it. A draft is recovery
+storage, not a backup; browser data can be cleared. Load example clears the
+active marker. Unknown settings on retained objects survive normal edits.</p>
+<p>Selected MOD bytes are cached separately by filename in IndexedDB. Loading
+another file with the same name replaces that local asset. Removing music
+removes the show reference, allowing undo to restore it. Storage failures
+are reported; selected audio remains usable for that session.</p>
+<h2 id="connect-to-the-device">Connect to the device</h2>
+<p>Open studio on the device as described in <a href="device.html#connect-to-alienbox">device operation</a>.
+The public website edits local files; device file actions use the device page.
+Disconnecting preserves the browser draft.</p>
+<p>Use <strong>file &gt; download from device</strong> to open a show. Studio loads and analyzes
+its MOD before replacing the draft. Missing/invalid music, invalid JSON, or
+edits during loading leave the current draft intact.</p>
+<p>Use <strong>file &gt; upload to device</strong> to save the show. Studio uploads an available
+local MOD first, then JSON; identical music is skipped. Existing JSON and
+changed MOD files require overwrite confirmation. Without local MOD bytes,
+the referenced file must already exist on the device. Sound references must
+be plain <code>.mod</code> filenames. Uploading music separately does not change the
+show reference.</p>
+<p>Each replacement is atomic, but MOD and JSON are separate transfers. A failed
+JSON upload can leave an uploaded MOD and does not mark the draft saved.
+Keep a local backup. Device show files are limited to 64 KiB and MODs to
+1 MiB. Keep enough free storage for the old and new file during replacement.</p>
+<h2 id="run-on-the-device">Run on the device</h2>
+<p>Choose <strong>file &gt; play on device</strong> or the device-marked play icon. If the saved
+copy differs or is missing, studio opens its upload dialog first. Canceling
+or a failed save prevents playback. Editing during saving requires another
+play request.</p>
+<p>Use <strong>stop on device</strong> or its icon to stop the current device show, including
+one started through the console. Closing the browser or losing the connection
+does not stop it. Reconnect to control it. Device pause/resume is unavailable.</p>
+<p>Playback includes LEDs, fog, antenna motion, and optional audio. Physical
+selectors can override outputs. Missing or failed audio does not stop the
+show clock; audio faults inhibit fog. Follow <a href="device.html">device operation</a> for selector and stop behavior.</p>
+<h2 id="manage-files-and-firmware">Manage files and firmware</h2>
+<p><strong>file &gt; device files</strong> manages <code>/shows</code> and <code>/sounds</code> independently of the
+active document. Lists show filenames, sizes, and used/free storage. Download
+does not open the file. Replacement and deletion require confirmation;
+rename refuses an existing destination. Renaming the currently named show
+updates its editor filename without clearing unsaved changes.</p>
+<p>Sounds referenced by saved shows cannot be renamed or deleted; the device
+reports the references. Upload, rename, and delete are blocked during device
+playback and firmware updates. Lists and downloads remain available.</p>
+<p><strong>file &gt; update firmware</strong> accepts an application <code>.bin</code>. The explicit
+<strong>stop show and update</strong> action stops playback and waits for readiness before
+uploading. Follow <a href="updates.html">firmware updates</a> for image selection, failures, and recovery.</p>
+
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

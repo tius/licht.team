@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Alien Box — licht.team</title>
+	
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body { margin: 0; }
+
+		.layout {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.main-area {
+			flex: 1;
+			min-width: 0;
+		}
+
+		/* --- nav --- */
+
+		.top-nav {
+			padding: 0.5rem 1rem;
+			font-family: sans-serif;
+			font-size: 0.9rem;
+			color: #333;
+			background: rgba(128,128,128,0.12);
+			border-bottom: 1px solid rgba(128,128,128,0.2);
+		}
+
+		.top-nav a {
+			display: inline-block;
+			margin-right: 0.25rem;
+			padding: 0.2rem 0.5rem;
+			color: inherit;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.top-nav a:hover,
+		.top-nav a.active,
+		.top-nav .nav-group.active > .nav-link {
+			background: rgba(128,128,128,0.2);
+		}
+
+		.nav-group {
+			display: inline-block;
+			position: relative;
+			vertical-align: top;
+		}
+
+		.nav-group ul {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			list-style: none;
+			margin: 0;
+			padding: 0.25rem 0;
+			background: white;
+			border: 1px solid rgba(128,128,128,0.25);
+			border-radius: 3px;
+			white-space: nowrap;
+			z-index: 100;
+		}
+
+		.nav-group:hover ul { display: block; }
+
+		.nav-group ul li a { display: block; }
+
+		/* --- sidebar --- */
+
+		.side-nav {
+			width: 16rem;
+			padding: 1rem 0.75rem 0 1rem;
+			font-family: sans-serif;
+			font-size: 0.92rem;
+		}
+
+		.side-nav h2 {
+			margin: 0 0 0.6rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+		}
+
+		.side-nav ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.side-nav li { margin: 0.2rem 0; }
+
+		.side-nav a {
+			display: block;
+			padding: 0.25rem 0.45rem;
+			color: #222;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.side-nav a:hover,
+		.side-nav a.active {
+			background: rgba(128,128,128,0.2);
+		}
+
+		/* --- tables --- */
+
+		table { width: 100%; }
+
+		/* --- image sizing --- */
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		@media (max-width: 900px) {
+			.layout {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.side-nav {
+				width: auto;
+				padding: 0.75rem 1rem;
+				border-bottom: 1px solid rgba(128,128,128,0.18);
+			}
+		}
+	</style>
+	<style>
+.doc-content {font-family:Arial,sans-serif;line-height:1.6;color:#222}
+.doc-content h1,.doc-content h2,.doc-content h3 {line-height:1.25;scroll-margin-top:1rem}
+.doc-content h2 {margin-top:2rem}
+.doc-content a {color:#176184;overflow-wrap:anywhere}
+.doc-content pre {overflow:auto;padding:1rem;background:#f3f3f3}
+.doc-content code {font-size:.9em}
+.doc-content table {display:block;overflow:auto;border-collapse:collapse}
+.doc-content td,.doc-content th {padding:.5rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.doc-content img {max-width:100%;height:auto}
+@media(max-width:600px){.doc-content {padding:1rem!important}}
+</style>
+	<style>
+		.doc-content ul,
+		.doc-content ol {
+			padding-left: 1em !important;
+			margin: 0.35em 0 !important;
+		}
+
+		.doc-content li {
+			padding-left: 0 !important;
+			margin: 0.1em 0 !important;
+		}
+
+		.doc-content li::marker { font-size: 1em; }
+
+		.doc-content li > *:first-child { margin-left: 0.3em; }
+	</style>
+</head>
+<body style="">
+
+<nav class="top-nav">
+<a class="nav-link" href="../index.html">home</a>
+<div class="nav-group active">
+  <a class="nav-link" href="../things.html">things</a>
+  <ul>
+    <li><a href="../things/strobepad.html">StrobePad</a></li>
+    <li><a href="../things/wsmax.html">WsMax</a></li>
+  </ul>
+</div>
+<div class="nav-group">
+  <a class="nav-link" href="../projects.html">projects</a>
+  <ul>
+    <li><a href="../projects/plan-b.html">plan b</a></li>
+  </ul>
+</div>
+<a class="nav-link" href="../about.html">about</a>
+</nav>
+
+<div class="layout">
+	<aside class="side-nav">
+  <h2><a href="../things/alien-box.html">Alien Box</a></h2>
+  <ul>
+    <li><a href="../things/alien-box/editor.html">Editor guide</a></li>
+    <li><a href="../things/alien-box/music.html">Music</a></li>
+    <li><a href="../things/alien-box/files.html">Files and device playback</a></li>
+    <li><a href="../things/alien-box/device.html">Device operation</a></li>
+    <li><a href="../things/alien-box/updates.html">Firmware updates</a></li>
+  </ul>
+</aside>
+
+	<main class="main-area">
+		<div class="doc-content" style="max-width:52rem;padding:2rem">
+			<h1 id="user-guide">User guide</h1>
+<ul>
+<li><a href="alien-box/editor.html">edit a show</a>: timeline, light effects, motion, fog, and preview</li>
+<li><a href="alien-box/music.html">music</a>: MOD assignment, levels, fades, and optimized export</li>
+<li><a href="alien-box/files.html">files and device playback</a>: backups, transfers, and transport</li>
+<li><a href="alien-box/device.html">device operation</a>: connection, switches, settings, and troubleshooting</li>
+<li><a href="alien-box/updates.html">firmware updates</a>: installation and recovery</li>
+</ul>
+<p>Start with <a href="alien-box/editor.html#create-a-first-show">create a first show</a>.</p>
+
+		</div>
+	</main>
+</div>
+
+</body>
+</html>

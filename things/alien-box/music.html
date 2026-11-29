@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Music — licht.team</title>
+	
+	<style>
+		*, *::before, *::after { box-sizing: border-box; }
+
+		body { margin: 0; }
+
+		.layout {
+			display: flex;
+			align-items: flex-start;
+			gap: 1.5rem;
+		}
+
+		.main-area {
+			flex: 1;
+			min-width: 0;
+		}
+
+		/* --- nav --- */
+
+		.top-nav {
+			padding: 0.5rem 1rem;
+			font-family: sans-serif;
+			font-size: 0.9rem;
+			color: #333;
+			background: rgba(128,128,128,0.12);
+			border-bottom: 1px solid rgba(128,128,128,0.2);
+		}
+
+		.top-nav a {
+			display: inline-block;
+			margin-right: 0.25rem;
+			padding: 0.2rem 0.5rem;
+			color: inherit;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.top-nav a:hover,
+		.top-nav a.active,
+		.top-nav .nav-group.active > .nav-link {
+			background: rgba(128,128,128,0.2);
+		}
+
+		.nav-group {
+			display: inline-block;
+			position: relative;
+			vertical-align: top;
+		}
+
+		.nav-group ul {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			list-style: none;
+			margin: 0;
+			padding: 0.25rem 0;
+			background: white;
+			border: 1px solid rgba(128,128,128,0.25);
+			border-radius: 3px;
+			white-space: nowrap;
+			z-index: 100;
+		}
+
+		.nav-group:hover ul { display: block; }
+
+		.nav-group ul li a { display: block; }
+
+		/* --- sidebar --- */
+
+		.side-nav {
+			width: 16rem;
+			padding: 1rem 0.75rem 0 1rem;
+			font-family: sans-serif;
+			font-size: 0.92rem;
+		}
+
+		.side-nav h2 {
+			margin: 0 0 0.6rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+		}
+
+		.side-nav ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.side-nav li { margin: 0.2rem 0; }
+
+		.side-nav a {
+			display: block;
+			padding: 0.25rem 0.45rem;
+			color: #222;
+			text-decoration: none;
+			border-radius: 3px;
+		}
+
+		.side-nav a:hover,
+		.side-nav a.active {
+			background: rgba(128,128,128,0.2);
+		}
+
+		/* --- tables --- */
+
+		table { width: 100%; }
+
+		/* --- image sizing --- */
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		@media (max-width: 900px) {
+			.layout {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.side-nav {
+				width: auto;
+				padding: 0.75rem 1rem;
+				border-bottom: 1px solid rgba(128,128,128,0.18);
+			}
+		}
+	</style>
+	<style>
+.doc-content {font-family:Arial,sans-serif;line-height:1.6;color:#222}
+.doc-content h1,.doc-content h2,.doc-content h3 {line-height:1.25;scroll-margin-top:1rem}
+.doc-content h2 {margin-top:2rem}
+.doc-content a {color:#176184;overflow-wrap:anywhere}
+.doc-content pre {overflow:auto;padding:1rem;background:#f3f3f3}
+.doc-content code {font-size:.9em}
+.doc-content table {display:block;overflow:auto;border-collapse:collapse}
+.doc-content td,.doc-content th {padding:.5rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.doc-content img {max-width:100%;height:auto}
+@media(max-width:600px){.doc-content {padding:1rem!important}}
+</style>
+	<style>
+		.doc-content ul,
+		.doc-content ol {
+			padding-left: 1em !important;
+			margin: 0.35em 0 !important;
+		}
+
+		.doc-content li {
+			padding-left: 0 !important;
+			margin: 0.1em 0 !important;
+		}
+
+		.doc-content li::marker { font-size: 1em; }
+
+		.doc-content li > *:first-child { margin-left: 0.3em; }
+	</style>
+</head>
+<body style="">
+
+<nav class="top-nav">
+<a class="nav-link" href="../../index.html">home</a>
+<div class="nav-group active">
+  <a class="nav-link" href="../../things.html">things</a>
+  <ul>
+    <li><a href="../../things/strobepad.html">StrobePad</a></li>
+    <li><a href="../../things/wsmax.html">WsMax</a></li>
+  </ul>
+</div>
+<div class="nav-group">
+  <a class="nav-link" href="../../projects.html">projects</a>
+  <ul>
+    <li><a href="../../projects/plan-b.html">plan b</a></li>
+  </ul>
+</div>
+<a class="nav-link" href="../../about.html">about</a>
+</nav>
+
+<div class="layout">
+	<aside class="side-nav">
+  <h2><a href="../../things/alien-box.html">Alien Box</a></h2>
+  <ul>
+    <li><a href="../../things/alien-box/editor.html">Editor guide</a></li>
+    <li><a class="active" href="../../things/alien-box/music.html">Music</a></li>
+    <li><a href="../../things/alien-box/files.html">Files and device playback</a></li>
+    <li><a href="../../things/alien-box/device.html">Device operation</a></li>
+    <li><a href="../../things/alien-box/updates.html">Firmware updates</a></li>
+  </ul>
+</aside>
+
+	<main class="main-area">
+		<div class="doc-content" style="max-width:52rem;padding:2rem">
+			<h1 id="music">Music</h1>
+<p>Load a classic four-channel MOD in show settings. This assigns the file,
+imports its initial BPM, sets gain from complete peak analysis, and adopts
+its duration rounded up to a cell, as one undo step. Empty shows can use a
+coarser grid to fit; otherwise an overlong MOD leaves length unchanged with
+a notice. Restoring cached music preserves saved timing and gain.</p>
+<p>Metadata shows size, duration, BPM, tracker speed, and source peak. Music
+remains a separate file; JSON stores its name and settings. The four energy
+strips show channel activity. Click or use arrow keys to seek without editing
+the music. Studio does not stretch music or move blocks to match it.
+Tempo and speed-change warnings do not disable audio.</p>
+<p>Use gain and fade-in/fade-out to shape playback. Normalize restores the
+calculated -1 dBFS sample-peak target. A peak above 0 dBFS indicates clipping.
+The speaker control changes listening volume as a browser preference;
+it does not change the saved show.</p>
+<p>The optimize/save icon exports a separate MOD for the current show duration.
+Its tooltip reports estimated size and savings. The original assignment and
+cached source remain unchanged. Keep the original for longer shows and
+export again. The export verifies sound and timing through the current show end. Playback
+beyond that end can differ. Failed verification produces no download.</p>
+<h2 id="supported-files-and-playback">Supported files and playback</h2>
+<p>Use a 31-sample, four-channel MOD (<code>M.K.</code>, <code>M!K!</code>, <code>4CHN</code>, or <code>FLT4</code>). The
+browser accepts files up to 4 MiB; device uploads accept up to 1 MiB.
+The editor does not compose or edit music. Use a tracker to create the MOD.</p>
+<p>Preview audio is limited to 120 seconds. Longer analysis can establish a
+song's duration and peak, but playback outside the preview window is silent
+with a warning. Incomplete analysis disables Normalize. Normalization adjusts
+sample peak, not perceived loudness across songs.</p>
+<p>Fade-in starts with the show. Fade-out ends with the earlier of music and
+show end. Both are in seconds and default to zero. Overlapping fades use
+the lower gain. The energy strips remain independent of gain and fades.</p>
+<p>Music is stored separately from show JSON. See <a href="files.html#save-and-restore">files</a>
+for backups, browser caching, and device transfer.</p>
+
+		</div>
+	</main>
+</div>
+
+</body>
+</html>
